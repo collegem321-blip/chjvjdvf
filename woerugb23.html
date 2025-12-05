@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamePortal - Игровая платформа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --danger: #e17055;
+            --warning: #fdcb6e;
+            --info: #74b9ff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .user-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(108, 92, 231, 0.1), transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #b2bec3;
+        }
+
+        /* Games Grid */
+        .games-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .game-card-header {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .game-card:hover .game-card-header img {
+            transform: scale(1.1);
+        }
+
+        .game-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover .game-play-btn {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .game-card-content {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-rating {
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .game-description {
+            color: #b2bec3;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        /* Game Area */
+        .game-area {
+            display: none;
+            padding: 40px 0;
+            min-height: 600px;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-to-games {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .back-to-games:hover {
+            background: var(--secondary);
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Snake Game */
+        #snakeGame {
+            text-align: center;
+        }
+
+        #snakeCanvas {
+            background: #1a1a2e;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .snake-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .snake-score {
+            font-size: 24px;
+            margin: 15px 0;
+            color: var(--success);
+        }
+
+        /* Tetris Game */
+        #tetrisGame {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .tetris-board {
+            display: flex;
+            gap: 30px;
+        }
+
+        #tetrisCanvas {
+            background: #1a1a2e;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+        }
+
+        .tetris-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .next-piece {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #nextPieceCanvas {
+            background: #1a1a2e;
+            border: 1px solid var(--secondary);
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .tetris-stats div {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        /* Memory Game */
+        .memory-game {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .memory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            perspective: 1000px;
+        }
+
+        @media (min-width: 768px) {
+            .memory-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .memory-card {
+            height: 120px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            cursor: pointer;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-front,
+        .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .memory-card-front {
+            background: var(--primary);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-back {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+        }
+
+        /* Achievements */
+        .achievements-section {
+            padding: 60px 0;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.earned {
+            border-left: 4px solid var(--success);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .achievement-card.earned .achievement-icon {
+            background: var(--success);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #b2bec3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .tetris-board {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .game-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* Utility Classes */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #2d3436;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    GamePortal
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="#games"><i class="fas fa-dice"></i> Игры</a></li>
+                        <li><a href="#achievements"><i class="fas fa-trophy"></i> Достижения</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    </ul>
+                </nav>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-coins" style="color: #fdcb6e;"></i>
+                        <span id="coins">1450</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy" style="color: #00b894;"></i>
+                        <span id="achievementsCount">8/25</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h1>Добро пожаловать в GamePortal!</h1>
+            <p>Играйте в лучшие игры прямо в браузере. Бесплатно, без регистрации и скачивания.</p>
+            <a href="#games" class="btn"><i class="fas fa-play"></i> Начать играть</a>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="games-section">
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> Наши игры</h2>
+            <div class="games-grid">
+                <!-- Game 1: Snake -->
+                <div class="game-card" data-game="snake">
+                    <div class="game-card-header">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Змейка">
+                        <div class="game-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="game-card-content">
+                        <div class="game-title">
+                            <span>Классическая Змейка</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                4.8
+                            </div>
+                        </div>
+                        <p class="game-description">Классическая игра "Змейка". Собирайте еду, увеличивайтесь в размерах и избегайте столкновений.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> 15.2K</span>
+                            <span><i class="fas fa-clock"></i> 5 мин</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2: Tetris -->
+                <div class="game-card" data-game="tetris">
+                    <div class="game-card-header">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Тетрис">
+                        <div class="game-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="game-card-content">
+                        <div class="game-title">
+                            <span>Тетрис</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                4.9
+                            </div>
+                        </div>
+                        <p class="game-description">Классический Тетрис. Расставляйте фигурки, заполняйте линии и набирайте очки.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> 24.7K</span>
+                            <span><i class="fas fa-clock"></i> 10 мин</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 3: Memory -->
+                <div class="game-card" data-game="memory">
+                    <div class="game-card-header">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Memory Game">
+                        <div class="game-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="game-card-content">
+                        <div class="game-title">
+                            <span>Тренировка памяти</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                4.6
+                            </div>
+                        </div>
+                        <p class="game-description">Найдите все пары одинаковых карточек. Тренируйте память и концентрацию.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> 8.5K</span>
+                            <span><i class="fas fa-clock"></i> 3 мин</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 4: Reaction -->
+                <div class="game-card" data-game="reaction">
+                    <div class="game-card-header">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Reaction Test">
+                        <div class="game-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="game-card-content">
+                        <div class="game-title">
+                            <span>Тест реакции</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                4.4
+                            </div>
+                        </div>
+                        <p class="game-description">Проверьте скорость своей реакции. Нажимайте на цель как можно быстрее.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> 6.3K</span>
+                            <span><i class="fas fa-clock"></i> 2 мин</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 5: 2048 -->
+                <div class="game-card" data-game="game2048">
+                    <div class="game-card-header">
+                        <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="2048">
+                        <div class="game-play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="game-card-content">
+                        <div class="game-title">
+                            <span>2048</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                4.7
+                            </div>
+                        </div>
+                        <p class="game-description">Соединяйте одинаковые числа, чтобы получить плитку 2048. Используйте стрелки для перемещения.</p>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> 12.1K</span>
+                            <span><i class="fas fa-clock"></i> 15 мин</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Areas (Hidden by default) -->
+        <!-- Snake Game -->
+        <section id="snakeGameArea" class="game-area">
+            <div class="game-header">
+                <button class="back-to-games">
+                    <i class="fas fa-arrow-left"></i> К играм
+                </button>
+                <h2>Змейка</h2>
+                <div class="snake-score">Счёт: <span id="snakeScore">0</span></div>
+            </div>
+            <div class="game-container">
+                <canvas id="snakeCanvas" width="600" height="400"></canvas>
+                <div class="snake-controls">
+                    <button id="startSnake" class="btn"><i class="fas fa-play"></i> Старт</button>
+                    <button id="pauseSnake" class="btn"><i class="fas fa-pause"></i> Пауза</button>
+                    <button id="resetSnake" class="btn"><i class="fas fa-redo"></i> Заново</button>
+                </div>
+                <div class="game-instructions">
+                    <p><i class="fas fa-info-circle"></i> Управление: Стрелки на клавиатуре. Собирайте еду (красные квадраты) и избегайте столкновений со стенами и собой.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tetris Game -->
+        <section id="tetrisGameArea" class="game-area">
+            <div class="game-header">
+                <button class="back-to-games">
+                    <i class="fas fa-arrow-left"></i> К играм
+                </button>
+                <h2>Тетрис</h2>
+                <div class="tetris-score">Счёт: <span id="tetrisScore">0</span></div>
+            </div>
+            <div class="game-container">
+                <div class="tetris-board">
+                    <canvas id="tetrisCanvas" width="300" height="600"></canvas>
+                    <div class="tetris-sidebar">
+                        <div class="next-piece">
+                            <h3>Следующая:</h3>
+                            <canvas id="nextPieceCanvas" width="100" height="100"></canvas>
+                        </div>
+                        <div class="tetris-stats">
+                            <div>Уровень: <span id="tetrisLevel">1</span></div>
+                            <div>Линии: <span id="tetrisLines">0</span></div>
+                            <div>Следующая фигура:</div>
+                        </div>
+                        <div class="tetris-controls">
+                            <button id="startTetris" class="btn"><i class="fas fa-play"></i> Старт</button>
+                            <button id="pauseTetris" class="btn"><i class="fas fa-pause"></i> Пауза</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-instructions">
+                    <p><i class="fas fa-info-circle"></i> Управление: ← → (движение), ↑ (поворот), ↓ (ускорение падения), Пробел (падение).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Game -->
+        <section id="memoryGameArea" class="game-area">
+            <div class="game-header">
+                <button class="back-to-games">
+                    <i class="fas fa-arrow-left"></i> К играм
+                </button>
+                <h2>Тренировка памяти</h2>
+                <div class="memory-stats">
+                    Ходы: <span id="memoryMoves">0</span> | Время: <span id="memoryTime">0</span>s
+                </div>
+            </div>
+            <div class="game-container">
+                <div class="memory-game">
+                    <div class="memory-header">
+                        <button id="startMemory" class="btn"><i class="fas fa-play"></i> Новая игра</button>
+                        <div class="memory-pairs">Найдено пар: <span id="memoryPairs">0</span>/8</div>
+                    </div>
+                    <div class="memory-grid" id="memoryGrid">
+                        <!-- Memory cards will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reaction Test Game -->
+        <section id="reactionGameArea" class="game-area">
+            <div class="game-header">
+                <button class="back-to-games">
+                    <i class="fas fa-arrow-left"></i> К играм
+                </button>
+                <h2>Тест реакции</h2>
+                <div class="reaction-stats">
+                    Среднее время: <span id="reactionAverage">0</span>ms
+                </div>
+            </div>
+            <div class="game-container">
+                <div id="reactionTest" style="text-align: center; padding: 50px;">
+                    <div id="reactionTarget" style="width: 100px; height: 100px; background: var(--danger); margin: 0 auto 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                        ЖДИ
+                    </div>
+                    <div id="reactionResult" style="font-size: 24px; margin: 20px 0; min-height: 40px;"></div>
+                    <button id="startReaction" class="btn" style="margin-top: 20px;"><i class="fas fa-bolt"></i> Начать тест</button>
+                    <div id="reactionTimes" style="margin-top: 20px; max-height: 200px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2048 Game -->
+        <section id="game2048Area" class="game-area">
+            <div class="game-header">
+                <button class="back-to-games">
+                    <i class="fas fa-arrow-left"></i> К играм
+                </button>
+                <h2>2048</h2>
+                <div class="game2048-stats">
+                    Лучший: <span id="game2048Best">0</span>
+                </div>
+            </div>
+            <div class="game-container">
+                <div id="game2048" style="text-align: center;">
+                    <div id="game2048Score" style="font-size: 24px; margin: 20px 0;">Счёт: 0</div>
+                    <div id="game2048Board" style="display: inline-block; background: #bbada0; padding: 10px; border-radius: 5px; margin: 20px auto;">
+                        <!-- 2048 board will be generated here -->
+                    </div>
+                    <button id="start2048" class="btn" style="margin: 20px;"><i class="fas fa-redo"></i> Новая игра</button>
+                    <div class="game-instructions">
+                        <p><i class="fas fa-info-circle"></i> Используйте стрелки для перемещения плиток. Соединяйте одинаковые числа!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="achievements-section">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Ваши достижения</h2>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GamePortal</h3>
+                    <p>Лучшая игровая платформа в браузере. Играйте бесплатно в любое время!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Игры</h3>
+                    <ul>
+                        <li><a href="#" data-game="snake">Змейка</a></li>
+                        <li><a href="#" data-game="tetris">Тетрис</a></li>
+                        <li><a href="#" data-game="memory">Тренировка памяти</a></li>
+                        <li><a href="#" data-game="reaction">Тест реакции</a></li>
+                        <li><a href="#" data-game="game2048">2048</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="about">
+                    <h3>О нас</h3>
+                    <ul>
+                        <li><a href="#">Наша команда</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Game State
+        let currentGame = null;
+        let userStats = {
+            coins: 1450,
+            achievements: ['first_game', 'snake_10', 'memory_master', 'fast_reaction', 'tetris_1000', 'game2048_256', 'reaction_5', 'snake_50'],
+            scores: {
+                snake: 0,
+                tetris: 0,
+                memory: 0,
+                reaction: 0,
+                game2048: 0
+            }
+        };
+
+        // Save to localStorage
+        function saveStats() {
+            localStorage.setItem('gamePortalStats', JSON.stringify(userStats));
+        }
+
+        // Load from localStorage
+        function loadStats() {
+            const saved = localStorage.getItem('gamePortalStats');
+            if (saved) {
+                userStats = JSON.parse(saved);
+                updateStatsDisplay();
+            }
+        }
+
+        // Update stats display
+        function updateStatsDisplay() {
+            document.getElementById('coins').textContent = userStats.coins;
+            document.getElementById('achievementsCount').textContent = `${userStats.achievements.length}/25`;
+        }
+
+        // Show game area
+        function showGame(gameName) {
+            // Hide all game areas
+            document.querySelectorAll('.game-area').forEach(area => {
+                area.style.display = 'none';
+            });
+            
+            // Hide main sections
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('games').style.display = 'none';
+            document.getElementById('achievements').style.display = 'none';
+            
+            // Show selected game
+            const gameArea = document.getElementById(`${gameName}GameArea`);
+            if (gameArea) {
+                gameArea.style.display = 'block';
+                currentGame = gameName;
+                
+                // Initialize game if needed
+                if (gameName === 'snake') initSnake();
+                else if (gameName === 'tetris') initTetris();
+                else if (gameName === 'memory') initMemory();
+                else if (gameName === 'reaction') initReaction();
+                else if (gameName === 'game2048') init2048();
+            }
+        }
+
+        // Show main page
+        function showMainPage() {
+            document.querySelectorAll('.game-area').forEach(area => {
+                area.style.display = 'none';
+            });
+            
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('games').style.display = 'block';
+            document.getElementById('achievements').style.display = 'block';
+            
+            currentGame = null;
+        }
+
+        // Add achievement
+        function addAchievement(achievementId) {
+            if (!userStats.achievements.includes(achievementId)) {
+                userStats.achievements.push(achievementId);
+                userStats.coins += 100; // Reward coins
+                saveStats();
+                updateStatsDisplay();
+                loadAchievements();
+                showNotification(`Получено достижение! +100 монет`);
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Load achievements
+        function loadAchievements() {
+            const achievements = [
+                { id: 'first_game', title: 'Первая игра', description: 'Запустите любую игру', icon: 'fa-gamepad' },
+                { id: 'snake_10', title: 'Начинающий змеелов', description: 'Наберите 10 очков в Змейке', icon: 'fa-snake' },
+                { id: 'snake_50', title: 'Мастер змей', description: 'Наберите 50 очков в Змейке', icon: 'fa-crown' },
+                { id: 'tetris_1000', title: 'Тетрис-новичок', description: 'Наберите 1000 очков в Тетрисе', icon: 'fa-cubes' },
+                { id: 'memory_master', title: 'Феноменальная память', description: 'Пройдите игру на память за 30 секунд', icon: 'fa-brain' },
+                { id: 'fast_reaction', title: 'Молниеносная реакция', description: 'Средняя реакция менее 200ms', icon: 'fa-bolt' },
+                { id: 'reaction_5', title: 'Тренированный', description: 'Пройдите 5 тестов реакции', icon: 'fa-running' },
+                { id: 'game2048_256', title: 'Стратег', description: 'Соберите плитку 256 в 2048', icon: 'fa-chess' },
+                { id: 'game2048_512', title: 'Гроссмейстер', description: 'Соберите плитку 512 в 2048', icon: 'fa-chess-queen' },
+                { id: 'daily_player', title: 'Ежедневный игрок', description: 'Играйте 7 дней подряд', icon: 'fa-calendar-check' }
+            ];
+
+            const grid = document.getElementById('achievementsGrid');
+            grid.innerHTML = '';
+            
+            achievements.forEach(achievement => {
+                const card = document.createElement('div');
+                card.className = `achievement-card ${userStats.achievements.includes(achievement.id) ? 'earned' : ''}`;
+                card.innerHTML = `
+                    <div class="achievement-icon">
+                        <i class="fas ${achievement.icon}"></i>
+                    </div>
+                    <div>
+                        <h4>${achievement.title}</h4>
+                        <p style="color: #b2bec3; font-size: 14px;">${achievement.description}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ========== SNAKE GAME ==========
+        let snakeGame = null;
+        let snakeInterval = null;
+        let snakeDirection = 'right';
+        let snakeScore = 0;
+
+        function initSnake() {
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            snakeScore = 0;
+            
+            snakeGame = {
+                gridSize: 20,
+                snake: [{x: 10, y: 10}],
+                food: {x: 15, y: 15},
+                direction: 'right',
+                gameOver: false
+            };
+
+            drawSnake();
+            
+            // Event listeners
+            document.getElementById('startSnake').onclick = startSnake;
+            document.getElementById('pauseSnake').onclick = pauseSnake;
+            document.getElementById('resetSnake').onclick = resetSnake;
+        }
+
+        function drawSnake() {
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const game = snakeGame;
+            
+            // Clear canvas
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw snake
+            ctx.fillStyle = '#00b894';
+            game.snake.forEach((segment, index) => {
+                ctx.fillRect(segment.x * game.gridSize, segment.y * game.gridSize, game.gridSize - 2, game.gridSize - 2);
+                if (index === 0) {
+                    // Draw eyes on head
+                    ctx.fillStyle = 'white';
+                    if (game.direction === 'right') {
+                        ctx.fillRect(segment.x * game.gridSize + 12, segment.y * game.gridSize + 5, 4, 4);
+                        ctx.fillRect(segment.x * game.gridSize + 12, segment.y * game.gridSize + 11, 4, 4);
+                    } else if (game.direction === 'left') {
+                        ctx.fillRect(segment.x * game.gridSize + 4, segment.y * game.gridSize + 5, 4, 4);
+                        ctx.fillRect(segment.x * game.gridSize + 4, segment.y * game.gridSize + 11, 4, 4);
+                    } else if (game.direction === 'up') {
+                        ctx.fillRect(segment.x * game.gridSize + 5, segment.y * game.gridSize + 4, 4, 4);
+                        ctx.fillRect(segment.x * game.gridSize + 11, segment.y * game.gridSize + 4, 4, 4);
+                    } else if (game.direction === 'down') {
+                        ctx.fillRect(segment.x * game.gridSize + 5, segment.y * game.gridSize + 12, 4, 4);
+                        ctx.fillRect(segment.x * game.gridSize + 11, segment.y * game.gridSize + 12, 4, 4);
+                    }
+                    ctx.fillStyle = '#00b894';
+                }
+            });
+            
+            // Draw food
+            ctx.fillStyle = '#e17055';
+            ctx.fillRect(game.food.x * game.gridSize, game.food.y * game.gridSize, game.gridSize - 2, game.gridSize - 2);
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            for (let x = 0; x < canvas.width; x += game.gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += game.gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+
+        function updateSnake() {
+            if (!snakeGame || snakeGame.gameOver) return;
+            
+            const game = snakeGame;
+            const head = {...game.snake[0]};
+            
+            // Move head
+            if (game.direction === 'right') head.x++;
+            if (game.direction === 'left') head.x--;
+            if (game.direction === 'up') head.y--;
+            if (game.direction === 'down') head.y++;
+            
+            // Check collision with walls
+            if (head.x < 0 || head.x >= 30 || head.y < 0 || head.y >= 20) {
+                game.gameOver = true;
+                alert('Игра окончена! Счёт: ' + snakeScore);
+                if (snakeScore >= 10) addAchievement('snake_10');
+                if (snakeScore >= 50) addAchievement('snake_50');
+                return;
+            }
+            
+            // Check collision with self
+            for (let segment of game.snake) {
+                if (head.x === segment.x && head.y === segment.y) {
+                    game.gameOver = true;
+                    alert('Игра окончена! Счёт: ' + snakeScore);
+                    if (snakeScore >= 10) addAchievement('snake_10');
+                    if (snakeScore >= 50) addAchievement('snake_50');
+                    return;
+                }
+            }
+            
+            // Check food collision
+            if (head.x === game.food.x && head.y === game.food.y) {
+                snakeScore += 10;
+                document.getElementById('snakeScore').textContent = snakeScore;
+                
+                // Generate new food
+                game.food = {
+                    x: Math.floor(Math.random() * 30),
+                    y: Math.floor(Math.random() * 20)
+                };
+                
+                // Make sure food doesn't appear on snake
+                while (game.snake.some(segment => segment.x === game.food.x && segment.y === game.food.y)) {
+                    game.food = {
+                        x: Math.floor(Math.random() * 30),
+                        y: Math.floor(Math.random() * 20)
+                    };
+                }
+            } else {
+                // Remove tail if no food eaten
+                game.snake.pop();
+            }
+            
+            // Add new head
+            game.snake.unshift(head);
+            
+            drawSnake();
+        }
+
+        function startSnake() {
+            if (snakeInterval) clearInterval(snakeInterval);
+            snakeInterval = setInterval(updateSnake, 150);
+            document.addEventListener('keydown', handleSnakeKey);
+        }
+
+        function pauseSnake() {
+            if (snakeInterval) {
+                clearInterval(snakeInterval);
+                snakeInterval = null;
+            }
+        }
+
+        function resetSnake() {
+            pauseSnake();
+            initSnake();
+            snakeScore = 0;
+            document.getElementById('snakeScore').textContent = '0';
+        }
+
+        function handleSnakeKey(e) {
+            if (!snakeGame) return;
+            
+            const game = snakeGame;
+            if (e.key === 'ArrowRight' && game.direction !== 'left') game.direction = 'right';
+            if (e.key === 'ArrowLeft' && game.direction !== 'right') game.direction = 'left';
+            if (e.key === 'ArrowUp' && game.direction !== 'down') game.direction = 'up';
+            if (e.key === 'ArrowDown' && game.direction !== 'up') game.direction = 'down';
+        }
+
+        // ========== TETRIS GAME ==========
+        let tetrisGame = null;
+        let tetrisInterval = null;
+        let tetrisScore = 0;
+
+        // Tetris pieces
+        const tetrisPieces = [
+            [[1,1,1,1]], // I
+            [[1,1],[1,1]], // O
+            [[1,1,1],[0,1,0]], // T
+            [[1,1,1],[1,0,0]], // L
+            [[1,1,1],[0,0,1]], // J
+            [[0,1,1],[1,1,0]], // S
+            [[1,1,0],[0,1,1]]  // Z
+        ];
+
+        const tetrisColors = ['#00b894', '#e17055', '#6c5ce7', '#fdcb6e', '#74b9ff', '#a29bfe', '#fd79a8'];
+
+        function initTetris() {
+            const canvas = document.getElementById('tetrisCanvas');
+            const ctx = canvas.getContext('2d');
+            tetrisScore = 0;
+            
+            tetrisGame = {
+                board: Array(20).fill().map(() => Array(10).fill(0)),
+                currentPiece: null,
+                nextPiece: null,
+                pieceX: 0,
+                pieceY: 0,
+                gameOver: false,
+                level: 1,
+                lines: 0
+            };
+
+            tetrisGame.nextPiece = Math.floor(Math.random() * tetrisPieces.length);
+            newTetrisPiece();
+            drawTetris();
+            
+            // Event listeners
+            document.getElementById('startTetris').onclick = startTetris;
+            document.getElementById('pauseTetris').onclick = pauseTetris;
+        }
+
+        function newTetrisPiece() {
+            tetrisGame.currentPiece = tetrisGame.nextPiece;
+            tetrisGame.nextPiece = Math.floor(Math.random() * tetrisPieces.length);
+            tetrisGame.pieceX = 3;
+            tetrisGame.pieceY = 0;
+            
+            // Draw next piece
+            const nextCanvas = document.getElementById('nextPieceCanvas');
+            const nextCtx = nextCanvas.getContext('2d');
+            nextCtx.fillStyle = '#1a1a2e';
+            nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+            
+            const piece = tetrisPieces[tetrisGame.nextPiece];
+            const color = tetrisColors[tetrisGame.nextPiece];
+            nextCtx.fillStyle = color;
+            
+            for (let y = 0; y < piece.length; y++) {
+                for (let x = 0; x < piece[y].length; x++) {
+                    if (piece[y][x]) {
+                        nextCtx.fillRect(x * 20 + 10, y * 20 + 10, 18, 18);
+                    }
+                }
+            }
+            
+            // Check game over
+            if (checkTetrisCollision()) {
+                tetrisGame.gameOver = true;
+                alert('Игра окончена! Счёт: ' + tetrisScore);
+                if (tetrisScore >= 1000) addAchievement('tetris_1000');
+            }
+        }
+
+        function drawTetris() {
+            const canvas = document.getElementById('tetrisCanvas');
+            const ctx = canvas.getContext('2d');
+            const game = tetrisGame;
+            
+            // Clear canvas
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw board
+            for (let y = 0; y < 20; y++) {
+                for (let x = 0; x < 10; x++) {
+                    if (game.board[y][x]) {
+                        ctx.fillStyle = tetrisColors[game.board[y][x] - 1];
+                        ctx.fillRect(x * 30, y * 30, 28, 28);
+                    }
+                }
+            }
+            
+            // Draw current piece
+            if (game.currentPiece !== null) {
+                const piece = tetrisPieces[game.currentPiece];
+                const color = tetrisColors[game.currentPiece];
+                ctx.fillStyle = color;
+                
+                for (let y = 0; y < piece.length; y++) {
+                    for (let x = 0; x < piece[y].length; x++) {
+                        if (piece[y][x]) {
+                            ctx.fillRect((game.pieceX + x) * 30, (game.pieceY + y) * 30, 28, 28);
+                        }
+                    }
+                }
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            for (let x = 0; x <= 300; x += 30) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 600);
+                ctx.stroke();
+            }
+            for (let y = 0; y <= 600; y += 30) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(300, y);
+                ctx.stroke();
+            }
+            
+            // Update stats
+            document.getElementById('tetrisScore').textContent = tetrisScore;
+            document.getElementById('tetrisLevel').textContent = game.level;
+            document.getElementById('tetrisLines').textContent = game.lines;
+        }
+
+        function checkTetrisCollision() {
+            const game = tetrisGame;
+            const piece = tetrisPieces[game.currentPiece];
+            
+            for (let y = 0; y < piece.length; y++) {
+                for (let x = 0; x < piece[y].length; x++) {
+                    if (piece[y][x]) {
+                        const newX = game.pieceX + x;
+                        const newY = game.pieceY + y;
+                        
+                        if (newX < 0 || newX >= 10 || newY >= 20) {
+                            return true;
+                        }
+                        
+                        if (newY >= 0 && game.board[newY][newX]) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            
+            return false;
+        }
+
+        function mergeTetrisPiece() {
+            const game = tetrisGame;
+            const piece = tetrisPieces[game.currentPiece];
+            
+            for (let y = 0; y < piece.length; y++) {
+                for (let x = 0; x < piece[y].length; x++) {
+                    if (piece[y][x]) {
+                        const boardX = game.pieceX + x;
+                        const boardY = game.pieceY + y;
+                        
+                        if (boardY >= 0) {
+                            game.board[boardY][boardX] = game.currentPiece + 1;
+                        }
+                    }
+                }
+            }
+            
+            // Check for completed lines
+            let linesCleared = 0;
+            for (let y = 19; y >= 0; y--) {
+                if (game.board[y].every(cell => cell !== 0)) {
+                    game.board.splice(y, 1);
+                    game.board.unshift(Array(10).fill(0));
+                    linesCleared++;
+                    y++; // Check same row again after shifting
+                }
+            }
+            
+            // Update score
+            if (linesCleared > 0) {
+                const linePoints = [40, 100, 300, 1200];
+                tetrisScore += linePoints[linesCleared - 1] * game.level;
+                game.lines += linesCleared;
+                game.level = Math.floor(game.lines / 10) + 1;
+            }
+            
+            newTetrisPiece();
+        }
+
+        function updateTetris() {
+            if (!tetrisGame || tetrisGame.gameOver) return;
+            
+            tetrisGame.pieceY++;
+            if (checkTetrisCollision()) {
+                tetrisGame.pieceY--;
+                mergeTetrisPiece();
+            }
+            
+            drawTetris();
+        }
+
+        function moveTetrisPiece(dx, dy) {
+            if (!tetrisGame || tetrisGame.gameOver) return;
+            
+            tetrisGame.pieceX += dx;
+            tetrisGame.pieceY += dy;
+            
+            if (checkTetrisCollision()) {
+                tetrisGame.pieceX -= dx;
+                tetrisGame.pieceY -= dy;
+                if (dy > 0) {
+                    mergeTetrisPiece();
+                }
+            }
+            
+            drawTetris();
+        }
+
+        function rotateTetrisPiece() {
+            if (!tetrisGame || tetrisGame.gameOver) return;
+            
+            const game = tetrisGame;
+            const piece = tetrisPieces[game.currentPiece];
+            const rotated = [];
+            
+            // Create rotated piece
+            for (let i = 0; i < piece[0].length; i++) {
+                rotated[i] = [];
+                for (let j = piece.length - 1; j >= 0; j--) {
+                    rotated[i][piece.length - 1 - j] = piece[j][i];
+                }
+            }
+            
+            // Try rotation
+            const oldPiece = tetrisPieces[game.currentPiece];
+            tetrisPieces[game.currentPiece] = rotated;
+            
+            if (checkTetrisCollision()) {
+                tetrisPieces[game.currentPiece] = oldPiece;
+            }
+            
+            drawTetris();
+        }
+
+        function startTetris() {
+            if (tetrisInterval) clearInterval(tetrisInterval);
+            const speed = 1000 / tetrisGame.level;
+            tetrisInterval = setInterval(updateTetris, Math.max(100, speed));
+            document.addEventListener('keydown', handleTetrisKey);
+        }
+
+        function pauseTetris() {
+            if (tetrisInterval) {
+                clearInterval(tetrisInterval);
+                tetrisInterval = null;
+            }
+        }
+
+        function handleTetrisKey(e) {
+            if (!tetrisGame) return;
+            
+            if (e.key === 'ArrowLeft') moveTetrisPiece(-1, 0);
+            if (e.key === 'ArrowRight') moveTetrisPiece(1, 0);
+            if (e.key === 'ArrowDown') moveTetrisPiece(0, 1);
+            if (e.key === 'ArrowUp') rotateTetrisPiece();
+            if (e.key === ' ') {
+                // Hard drop
+                while (!checkTetrisCollision()) {
+                    tetrisGame.pieceY++;
+                }
+                tetrisGame.pieceY--;
+                mergeTetrisPiece();
+                drawTetris();
+            }
+        }
+
+        // ========== MEMORY GAME ==========
+        let memoryGame = {
+            cards: [],
+            flippedCards: [],
+            matchedPairs: 0,
+            moves: 0,
+            gameStarted: false,
+            startTime: null,
+            timer: null
+        };
+
+        const memorySymbols = ['🍎', '🍌', '🍒', '🍇', '🍉', '🍊', '🍋', '🍓', '🥭', '🍍', '🥥', '🥝'];
+
+        function initMemory() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            memoryGame = {
+                cards: [],
+                flippedCards: [],
+                matchedPairs: 0,
+                moves: 0,
+                gameStarted: false,
+                startTime: null,
+                timer: null
+            };
+
+            // Create pairs
+            let symbols = [...memorySymbols.slice(0, 8), ...memorySymbols.slice(0, 8)];
+            symbols = symbols.sort(() => Math.random() - 0.5);
+
+            // Create cards
+            symbols.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.symbol = symbol;
+
+                card.innerHTML = `
+                    <div class="memory-card-front">${symbol}</div>
+                    <div class="memory-card-back"><i class="fas fa-question"></i></div>
+                `;
+
+                card.addEventListener('click', () => flipMemoryCard(card));
+                grid.appendChild(card);
+                memoryGame.cards.push(card);
+            });
+
+            updateMemoryDisplay();
+        }
+
+        function flipMemoryCard(card) {
+            if (!memoryGame.gameStarted) {
+                memoryGame.gameStarted = true;
+                memoryGame.startTime = Date.now();
+                startMemoryTimer();
+            }
+
+            if (card.classList.contains('flipped') || memoryGame.flippedCards.length >= 2) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            memoryGame.flippedCards.push(card);
+
+            if (memoryGame.flippedCards.length === 2) {
+                memoryGame.moves++;
+                updateMemoryDisplay();
+
+                const [card1, card2] = memoryGame.flippedCards;
+                if (card1.dataset.symbol === card2.dataset.symbol) {
+                    // Match found
+                    memoryGame.matchedPairs++;
+                    memoryGame.flippedCards = [];
+
+                    if (memoryGame.matchedPairs === 8) {
+                        clearInterval(memoryGame.timer);
+                        const time = Math.floor((Date.now() - memoryGame.startTime) / 1000);
+                        
+                        if (time <= 30) {
+                            addAchievement('memory_master');
+                        }
+                        
+                        setTimeout(() => {
+                            alert(`Поздравляем! Вы нашли все пары за ${memoryGame.moves} ходов и ${time} секунд!`);
+                        }, 500);
+                    }
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        memoryGame.flippedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        function startMemoryTimer() {
+            memoryGame.timer = setInterval(() => {
+                updateMemoryDisplay();
+            }, 1000);
+        }
+
+        function updateMemoryDisplay() {
+            document.getElementById('memoryMoves').textContent = memoryGame.moves;
+            document.getElementById('memoryPairs').textContent = memoryGame.matchedPairs;
+            
+            if (memoryGame.startTime) {
+                const time = Math.floor((Date.now() - memoryGame.startTime) / 1000);
+                document.getElementById('memoryTime').textContent = time;
+            }
+        }
+
+        // ========== REACTION TEST ==========
+        let reactionGame = {
+            testCount: 0,
+            times: [],
+            waiting: false,
+            startTime: null,
+            testInterval: null
+        };
+
+        function initReaction() {
+            const target = document.getElementById('reactionTarget');
+            const result = document.getElementById('reactionResult');
+            const timesDiv = document.getElementById('reactionTimes');
+            
+            target.style.background = 'var(--danger)';
+            target.textContent = 'ЖДИ';
+            result.textContent = '';
+            timesDiv.innerHTML = '';
+            
+            document.getElementById('startReaction').onclick = startReactionTest;
+            target.onclick = handleReactionClick;
+        }
+
+        function startReactionTest() {
+            const target = document.getElementById('reactionTarget');
+            const result = document.getElementById('reactionResult');
+            
+            reactionGame.waiting = true;
+            target.style.background = 'var(--danger)';
+            target.textContent = 'ЖДИ';
+            result.textContent = 'Ждите зелёного цвета...';
+            
+            // Random wait between 1-5 seconds
+            const waitTime = 1000 + Math.random() * 4000;
+            
+            clearTimeout(reactionGame.testInterval);
+            reactionGame.testInterval = setTimeout(() => {
+                if (reactionGame.waiting) {
+                    target.style.background = 'var(--success)';
+                    target.textContent = 'ЖМИ!';
+                    reactionGame.startTime = Date.now();
+                    reactionGame.waiting = false;
+                }
+            }, waitTime);
+        }
+
+        function handleReactionClick() {
+            const target = document.getElementById('reactionTarget');
+            const result = document.getElementById('reactionResult');
+            const timesDiv = document.getElementById('reactionTimes');
+            
+            if (reactionGame.waiting) {
+                result.textContent = 'Слишком рано! Попробуйте снова.';
+                reactionGame.waiting = false;
+                return;
+            }
+            
+            if (reactionGame.startTime) {
+                const reactionTime = Date.now() - reactionGame.startTime;
+                reactionGame.times.push(reactionTime);
+                reactionGame.testCount++;
+                
+                result.textContent = `Ваше время: ${reactionTime}ms`;
+                
+                // Update average
+                const average = Math.round(reactionGame.times.reduce((a, b) => a + b, 0) / reactionGame.times.length);
+                document.getElementById('reactionAverage').textContent = average;
+                
+                // Add to history
+                const timeItem = document.createElement('div');
+                timeItem.textContent = `Попытка ${reactionGame.testCount}: ${reactionTime}ms`;
+                timesDiv.prepend(timeItem);
+                
+                if (timesDiv.children.length > 5) {
+                    timesDiv.removeChild(timesDiv.lastChild);
+                }
+                
+                // Check achievements
+                if (average <= 200 && reactionGame.testCount >= 3) {
+                    addAchievement('fast_reaction');
+                }
+                if (reactionGame.testCount >= 5) {
+                    addAchievement('reaction_5');
+                }
+                
+                reactionGame.startTime = null;
+                
+                // Start next test after delay
+                setTimeout(startReactionTest, 1000);
+            } else {
+                startReactionTest();
+            }
+        }
+
+        // ========== 2048 GAME ==========
+        let game2048 = null;
+
+        function init2048() {
+            game2048 = {
+                board: Array(4).fill().map(() => Array(4).fill(0)),
+                score: 0,
+                gameOver: false,
+                won: false
+            };
+
+            // Add two initial tiles
+            addRandomTile();
+            addRandomTile();
+            
+            render2048();
+            
+            document.getElementById('start2048').onclick = newGame2048;
+            document.addEventListener('keydown', handle2048Key);
+        }
+
+        function addRandomTile() {
+            const emptyCells = [];
+            for (let y = 0; y < 4; y++) {
+                for (let x = 0; x < 4; x++) {
+                    if (game2048.board[y][x] === 0) {
+                        emptyCells.push({x, y});
+                    }
+                }
+            }
+            
+            if (emptyCells.length > 0) {
+                const cell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                game2048.board[cell.y][cell.x] = Math.random() < 0.9 ? 2 : 4;
+            }
+        }
+
+        function render2048() {
+            const boardDiv = document.getElementById('game2048Board');
+            boardDiv.innerHTML = '';
+            
+            // Create board
+            for (let y = 0; y < 4; y++) {
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                
+                for (let x = 0; x < 4; x++) {
+                    const cell = document.createElement('div');
+                    const value = game2048.board[y][x];
+                    
+                    cell.style.width = '80px';
+                    cell.style.height = '80px';
+                    cell.style.margin = '5px';
+                    cell.style.borderRadius = '5px';
+                    cell.style.display = 'flex';
+                    cell.style.alignItems = 'center';
+                    cell.style.justifyContent = 'center';
+                    cell.style.fontSize = value < 100 ? '32px' : value < 1000 ? '28px' : '24px';
+                    cell.style.fontWeight = 'bold';
+                    
+                    // Color based on value
+                    const colors = {
+                        0: '#cdc1b4',
+                        2: '#eee4da', 4: '#ede0c8', 8: '#f2b179',
+                        16: '#f59563', 32: '#f67c5f', 64: '#f65e3b',
+                        128: '#edcf72', 256: '#edcc61', 512: '#edc850',
+                        1024: '#edc53f', 2048: '#edc22e'
+                    };
+                    
+                    cell.style.background = colors[value] || '#3c3a32';
+                    cell.style.color = value < 8 ? '#776e65' : '#f9f6f2';
+                    
+                    cell.textContent = value || '';
+                    row.appendChild(cell);
+                }
+                
+                boardDiv.appendChild(row);
+            }
+            
+            // Update score
+            document.getElementById('game2048Score').textContent = `Счёт: ${game2048.score}`;
+            
+            // Update best score
+            const best = localStorage.getItem('2048Best') || 0;
+            if (game2048.score > best) {
+                localStorage.setItem('2048Best', game2048.score);
+            }
+            document.getElementById('game2048Best').textContent = localStorage.getItem('2048Best') || 0;
+            
+            // Check achievements
+            if (!game2048.won) {
+                for (let y = 0; y < 4; y++) {
+                    for (let x = 0; x < 4; x++) {
+                        if (game2048.board[y][x] >= 256) {
+                            addAchievement('game2048_256');
+                        }
+                        if (game2048.board[y][x] >= 512) {
+                            addAchievement('game2048_512');
+                        }
+                        if (game2048.board[y][x] === 2048) {
+                            game2048.won = true;
+                            alert('Поздравляем! Вы получили плитку 2048!');
+                        }
+                    }
+                }
+            }
+        }
+
+        function move2048(direction) {
+            if (game2048.gameOver) return false;
+            
+            let moved = false;
+            const oldBoard = JSON.parse(JSON.stringify(game2048.board));
+            
+            if (direction === 'left') {
+                for (let y = 0; y < 4; y++) {
+                    const row = game2048.board[y].filter(cell => cell !== 0);
+                    for (let i = 0; i < row.length - 1; i++) {
+                        if (row[i] === row[i + 1]) {
+                            row[i] *= 2;
+                            game2048.score += row[i];
+                            row.splice(i + 1, 1);
+                        }
+                    }
+                    while (row.length < 4) row.push(0);
+                    game2048.board[y] = row;
+                }
+            } else if (direction === 'right') {
+                for (let y = 0; y < 4; y++) {
+                    const row = game2048.board[y].filter(cell => cell !== 0);
+                    for (let i = row.length - 1; i > 0; i--) {
+                        if (row[i] === row[i - 1]) {
+                            row[i] *= 2;
+                            game2048.score += row[i];
+                            row.splice(i - 1, 1);
+                        }
+                    }
+                    while (row.length < 4) row.unshift(0);
+                    game2048.board[y] = row;
+                }
+            } else if (direction === 'up') {
+                for (let x = 0; x < 4; x++) {
+                    const column = [];
+                    for (let y = 0; y < 4; y++) {
+                        if (game2048.board[y][x] !== 0) column.push(game2048.board[y][x]);
+                    }
+                    for (let i = 0; i < column.length - 1; i++) {
+                        if (column[i] === column[i + 1]) {
+                            column[i] *= 2;
+                            game2048.score += column[i];
+                            column.splice(i + 1, 1);
+                        }
+                    }
+                    while (column.length < 4) column.push(0);
+                    for (let y = 0; y < 4; y++) {
+                        game2048.board[y][x] = column[y];
+                    }
+                }
+            } else if (direction === 'down') {
+                for (let x = 0; x < 4; x++) {
+                    const column = [];
+                    for (let y = 0; y < 4; y++) {
+                        if (game2048.board[y][x] !== 0) column.push(game2048.board[y][x]);
+                    }
+                    for (let i = column.length - 1; i > 0; i--) {
+                        if (column[i] === column[i - 1]) {
+                            column[i] *= 2;
+                            game2048.score += column[i];
+                            column.splice(i - 1, 1);
+                        }
+                    }
+                    while (column.length < 4) column.unshift(0);
+                    for (let y = 0; y < 4; y++) {
+                        game2048.board[y][x] = column[y];
+                    }
+                }
+            }
+            
+            // Check if board changed
+            moved = JSON.stringify(oldBoard) !== JSON.stringify(game2048.board);
+            
+            if (moved) {
+                addRandomTile();
+                checkGameOver();
+            }
+            
+            render2048();
+            return moved;
+        }
+
+        function checkGameOver() {
+            // Check for empty cells
+            for (let y = 0; y < 4; y++) {
+                for (let x = 0; x < 4; x++) {
+                    if (game2048.board[y][x] === 0) return false;
+                }
+            }
+            
+            // Check for possible merges
+            for (let y = 0; y < 4; y++) {
+                for (let x = 0; x < 4; x++) {
+                    const value = game2048.board[y][x];
+                    if (x < 3 && value === game2048.board[y][x + 1]) return false;
+                    if (y < 3 && value === game2048.board[y + 1][x]) return false;
+                }
+            }
+            
+            game2048.gameOver = true;
+            setTimeout(() => alert('Игра окончена! Ваш счёт: ' + game2048.score), 100);
+            return true;
+        }
+
+        function newGame2048() {
+            game2048 = {
+                board: Array(4).fill().map(() => Array(4).fill(0)),
+                score: 0,
+                gameOver: false,
+                won: false
+            };
+            
+            addRandomTile();
+            addRandomTile();
+            render2048();
+        }
+
+        function handle2048Key(e) {
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+                e.preventDefault();
+                let direction = '';
+                if (e.key === 'ArrowLeft') direction = 'left';
+                if (e.key === 'ArrowRight') direction = 'right';
+                if (e.key === 'ArrowUp') direction = 'up';
+                if (e.key === 'ArrowDown') direction = 'down';
+                move2048(direction);
+            }
+        }
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load stats
+            loadStats();
+            loadAchievements();
+            
+            // Add first achievement if new user
+            if (userStats.achievements.length === 0) {
+                addAchievement('first_game');
+            }
+            
+            // Game card click handlers
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const gameName = this.dataset.game;
+                    showGame(gameName);
+                });
+            });
+            
+            // Footer game links
+            document.querySelectorAll('footer a[data-game]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const gameName = this.dataset.game;
+                    showGame(gameName);
+                });
+            });
+            
+            // Back to games buttons
+            document.querySelectorAll('.back-to-games').forEach(btn => {
+                btn.addEventListener('click', showMainPage);
+            });
+            
+            // Initialize games
+            initMemory();
+            initReaction();
+            init2048();
+            
+            // Smooth scrolling for nav links
+            document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        e.preventDefault();
+                        
+                        if (targetId === '#home') {
+                            showMainPage();
+                        } else {
+                            showMainPage();
+                            setTimeout(() => {
+                                targetElement.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }, 100);
+                        }
+                        
+                        // Update active nav item
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Add keyboard shortcuts info
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
